@@ -1,0 +1,47 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+
+<h2 style="color:white;">Recruiter Dashboard</h2>
+
+{% for job in jobs %}
+<div class="card" style="padding:20px; margin-bottom:20px;">
+    <h3>{{ job.title }}</h3>
+
+    <h4>Applications:</h4>
+
+    {% for app in job.application_set.all %}
+        <div style="margin-bottom:10px;">
+            <p><b>{{ app.applicant.username }}</b></p>
+
+            <!-- STATUS BADGE -->
+            <span style="
+                padding:5px 10px;
+                border-radius:5px;
+                color:white;
+                background:
+                {% if app.status == 'selected' %}green
+                {% elif app.status == 'rejected' %}red
+                {% else %}orange
+                {% endif %}
+            ">
+                {{ app.status }}
+            </span>
+
+            <br><br>
+
+            <a href="/status/{{ app.id }}/selected/">
+                <button class="btn">Select</button>
+            </a>
+
+            <a href="/status/{{ app.id }}/rejected/">
+                <button class="btn">Reject</button>
+            </a>
+        </div>
+    {% empty %}
+        <p>No applications yet</p>
+    {% endfor %}
+</div>
+{% endfor %}
+
+{% endblock %}

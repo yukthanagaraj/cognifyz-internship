@@ -1,0 +1,28 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+
+<h2 style="color:white;">Find Jobs</h2>
+
+<!-- 🔍 SEARCH BAR -->
+<form method="GET" style="margin-bottom:20px;">
+    <input type="text" name="q" placeholder="Search jobs..." 
+           style="padding:10px; width:70%; border-radius:8px; border:none;">
+    <button class="btn">Search</button>
+</form>
+
+<!-- JOB CARDS -->
+{% for job in jobs %}
+<div class="card" style="padding:20px; margin-bottom:15px;">
+    <h3>{{ job.title }}</h3>
+    <p><b>{{ job.company }}</b> - {{ job.location }}</p>
+
+    <a href="/job/{{ job.id }}/">
+        <button class="btn">View Details</button>
+    </a>
+</div>
+{% empty %}
+<p style="color:white;">No jobs found</p>
+{% endfor %}
+
+{% endblock %}
